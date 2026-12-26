@@ -1,0 +1,30 @@
+HENRIQUE3DMAKER — VERSÃO PARA WINDOWS
+
+O QUE ESTA PASTA CONTÉM
+- index.html: seu sistema atual, com cadastros, vendas, descontos, combos e integração de planilha.
+- main.js / preload.js: estrutura do aplicativo desktop e verificador de atualizações.
+- package.json: configuração para gerar o instalador Windows.
+- GERAR_INSTALADOR.bat: instala as dependências e gera o instalador .exe.
+
+COMO GERAR O INSTALADOR
+1. Instale Node.js LTS no Windows: https://nodejs.org/
+2. Extraia esta pasta em um local do computador.
+3. Dê dois cliques em GERAR_INSTALADOR.bat.
+4. O instalador será criado na pasta dist.
+
+SOBRE ATUALIZAÇÃO AUTOMÁTICA
+O aplicativo já contém o mecanismo de verificação/instalação em segundo plano (electron-updater), mas ele só pode buscar versões depois de publicar os instaladores em um repositório GitHub Releases configurado.
+
+ANTES DE PUBLICAR:
+1. Crie um repositório GitHub chamado henrique3dmaker.
+2. No package.json, substitua SEU_USUARIO_GITHUB pelo seu usuário do GitHub.
+3. Gere o instalador e publique os arquivos gerados em uma GitHub Release com uma nova versão.
+4. Para futuras versões, aumente o campo version no package.json, gere o instalador e publique os novos arquivos na Release.
+
+IMPORTANTE SOBRE EXCEL E DADOS
+- A planilha Excel continua sendo um arquivo local. O aplicativo precisa da permissão de acesso ao arquivo escolhido.
+- Faça backup da planilha antes de atualizar ou trocar de computador.
+- Os dados gravados no localStorage do navegador antigo não são transferidos automaticamente para o aplicativo desktop. Antes de migrar, exporte/guarde seus dados e teste uma cópia da planilha.
+- A verificação de atualização usa internet; o programa e os dados locais continuam disponíveis offline.
+
+Este pacote é o projeto-fonte preparado para gerar o instalador. O .exe ainda depende da configuração do repositório de publicação descrita acima.

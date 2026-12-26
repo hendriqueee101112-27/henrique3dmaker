@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>henrique3dmaker | Gestão 3D</title>
+<style>
+:root{--bg:#101113;--card:#191b1f;--ink:#f4f4f5;--muted:#a0a4ad;--line:#30343b;--primary:#ff7a1a;--orange:#ff7a1a;--green:#ff9b45;--soft:#332216;--navy:#101113}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1120px;margin:28px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.top h1{font-size:clamp(25px,4vw,34px);margin:0 0 4px}.top p{margin:0;color:var(--muted)}.tag{background:#332416;color:#ffad69;border-radius:30px;padding:7px 12px;letter-spacing:.4px;font-size:12px;font-weight:750}
+nav{display:flex;gap:7px;overflow:auto;background:#202328;padding:5px;border-radius:13px;margin-bottom:18px}nav button{white-space:nowrap;border:0;background:transparent;padding:10px 14px;border-radius:9px;color:#b4b8c1;font:600 13px inherit;cursor:pointer}nav button.active{background:#292c32;color:var(--orange);box-shadow:0 1px 5px #17203316}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 8px 28px #1d2a4409}.view{display:none}.view.active{display:block}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.section{margin-bottom:23px}.section:last-child{margin-bottom:0}.section h2,.panel h2{font-size:17px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-size:13px;color:#c2c5cc;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #3b4048;border-radius:10px;padding:10px 11px;font:inherit;color:var(--ink);background:#22252a;outline:none}.field input:focus,.field select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff7a1a22}.hint{font-size:12px;color:var(--muted);margin:7px 0 0}.btn{border:1px solid var(--line);background:#24272d;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer}.btn.primary{background:var(--orange);border-color:var(--orange);color:#171717}.btn.danger{color:#ff8a80}.btn.small{padding:6px 9px;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.stat{background:#22252a;border:1px solid var(--line);padding:14px;border-radius:13px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:22px;display:block;margin-top:4px}.highlight{background:linear-gradient(145deg,#202226,#090a0b);border:1px solid #3b3d42;color:white;border:0}.highlight .stat{background:#ffffff12;border-color:#ffffff22}.highlight .stat span{color:#b8bbc2}.highlight .stat strong{color:white}.resultline{display:flex;justify-content:space-between;gap:10px;margin:10px 0;font-size:13px}.resultline span{color:var(--muted)}.highlight .resultline span{color:#b8bbc2}.rule{height:1px;background:var(--line);margin:15px 0}.highlight .rule{background:#ffffff2b}.price{font-size:34px;font-weight:850;letter-spacing:-1px}.green{color:#ffad69!important}.list{display:grid;gap:10px;margin-top:14px}.item{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.item strong{display:block}.item small{color:var(--muted)}.empty{padding:18px;border:1px dashed #4a505a;border-radius:12px;color:var(--muted);font-size:13px;text-align:center}.badge{font-size:11px;font-weight:700;background:var(--soft);color:var(--primary);padding:4px 8px;border-radius:20px}.notice{background:#332416;border:1px solid #75421f;color:#ffc18f;padding:11px 13px;border-radius:11px;font-size:12px;margin-top:12px}.hidden{display:none!important}.rangehead{display:flex;justify-content:space-between;align-items:center}.rangehead strong{font-size:20px;color:var(--orange)}input[type=range]{width:100%;accent-color:var(--orange)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:650}.right{text-align:right}.foot{color:var(--muted);font-size:11px;margin-top:17px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.panel{padding:16px}.three{grid-template-columns:1fr 1fr}}
+@media print{body{background:white}.wrap{margin:0;max-width:none}nav,.actions,.btn{display:none!important}.panel{box-shadow:none}.view{display:none!important}#calc.view{display:block!important}}
+
+/* Redesign visual henrique3dmaker */
+:root{
+ --bg:#0b0d11;--card:#151922;--ink:#f5f7fb;--muted:#929aaa;
+ --line:#272e3a;--primary:#ff7a24;--orange:#ff7a24;--green:#ffad69;
+ --soft:#302116;--navy:#10141c;
+}
+body{
+ background:radial-gradient(ellipse at 12% -10%,#392012 0,transparent 34%),
+            radial-gradient(ellipse at 100% 5%,#172238 0,transparent 30%),var(--bg);
+ background-attachment:fixed;
+}
+.wrap{max-width:1240px;margin:34px auto;padding:0 24px}
+.top{padding:8px 2px 26px;margin-bottom:4px}
+.brand{display:flex;align-items:center;gap:16px}
+.brand-mark{width:66px;height:66px;display:grid;place-items:center;flex:none;
+ border-radius:20px;background:linear-gradient(145deg,#2b1c15,#171a21);
+ border:1px solid #70401f;box-shadow:0 10px 30px #0008,0 0 26px #ff7a241c}
+.brand-mark svg{width:52px;height:52px;filter:drop-shadow(0 3px 5px #0005)}
+.brand-copy h1{font-size:clamp(27px,4vw,38px);font-weight:850;letter-spacing:-1.6px;line-height:1.1;margin:0}
+.brand-copy h1 span{color:#ff8a38}
+.brand-copy p{margin:7px 0 0;color:#aeb5c2;font-size:14px}
+.top-meta{display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #34303a;
+ border-radius:999px;background:#171a20;color:#d7dbe3;font-size:10px;font-weight:800;letter-spacing:1.15px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#ff8a38;box-shadow:0 0 12px #ff8a38}
+nav{background:#141820;border:1px solid #252c37;padding:6px;border-radius:16px;margin:0 0 22px;
+ box-shadow:0 12px 30px #0003;gap:6px}
+nav button{padding:12px 17px;border-radius:11px;color:#aab2c0;font-size:13px;transition:.2s}
+nav button:hover{background:#222832;color:#fff}
+nav button.active{background:linear-gradient(135deg,#ff9b4b,#f36b1b);color:#17191d;
+ box-shadow:0 5px 16px #ff7a2433}
+.panel{background:linear-gradient(150deg,#191f2a,#131720 70%);border:1px solid #2b3340;
+ border-radius:20px;padding:24px;box-shadow:0 16px 45px #0003}
+.section h2,.panel h2{font-size:16px;font-weight:750;letter-spacing:-.2px;color:#f7f8fa}
+.section h2{display:flex;align-items:center;gap:9px}
+.field label{font-size:12px;font-weight:650;color:#b9c1ce;letter-spacing:.1px}
+.field input,.field select,.field textarea{background:#0f131a;border:1px solid #303947;border-radius:11px;
+ padding:11px 12px;transition:border-color .18s,box-shadow .18s}
+.field input:hover,.field select:hover{border-color:#515d6e}
+.field input:focus,.field select:focus{border-color:#ff8a38;box-shadow:0 0 0 3px #ff8a3822}
+.btn{background:#202631;border-color:#333d4c;border-radius:11px;transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:#687386;background:#293240}
+.btn.primary{background:linear-gradient(135deg,#ffa04f,#f36c1d);border:0;color:#17191d;
+ box-shadow:0 7px 18px #ff7a242b}
+.btn.primary:hover{filter:brightness(1.08)}
+.stat{background:#10151d;border-color:#303947;border-radius:14px}
+.highlight{background:radial-gradient(circle at 100% 0,#5a2d16 0,transparent 36%),
+ linear-gradient(145deg,#202632,#11151c);border:1px solid #4a3428}
+.highlight .stat{background:#ffffff0b;border-color:#ffffff20}
+.price{font-size:clamp(30px,4vw,39px);letter-spacing:-1.5px}
+.item{background:#11161e;border-color:#2b3441;border-radius:13px}
+.item:hover{border-color:#5b4638}
+.empty{background:#10151c;border-color:#3a4351}
+.notice{background:#382416;border-color:#75421f}
+.badge{background:#392718;color:#ffb477}
+.rule{background:#343b47}
+.foot,.hint{color:#98a2b1}
+.tablewrap{border:1px solid #2b3441;border-radius:12px}
+th{background:#11161e}
+@media(max-width:800px){
+ .wrap{margin:20px auto;padding:0 14px}
+ .top{align-items:flex-start}
+ .top-meta{display:none}
+ .brand-mark{width:56px;height:56px;border-radius:17px}
+ .brand-mark svg{width:45px;height:45px}
+ .panel{padding:19px}
+}
+@media(max-width:480px){
+ .wrap{padding:0 10px}
+ .brand{gap:11px}
+ .brand-copy h1{font-size:27px}
+ nav{border-radius:13px}
+ nav button{padding:10px 12px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark" aria-label="Logo henrique3dmaker">
+      <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <defs><linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb15c"/><stop offset="1" stop-color="#ff681c"/></linearGradient></defs>
+        <path d="M32 4 55 17v30L32 60 9 47V17L32 4Z" fill="url(#brandGradient)"/>
+        <path d="m20 22 12-7 12 7v20l-12 7-12-7V22Z" fill="#17191d" stroke="#fff1e6" stroke-width="2"/>
+        <path d="m20 22 12 7 12-7M32 29v20M20 22v20l12 7 12-7V22" fill="none" stroke="#fff1e6" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m25 18 7-4 7 4" fill="none" stroke="#17191d" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-copy">
+      <h1>henrique<span>3d</span>maker</h1>
+      <p>Seu ateliê 3D, com os custos sob controle.</p>
+    </div>
+  </div>
+  <div class="top-meta"><span class="live-dot"></span><span>PAINEL DE GESTÃO</span></div>
+</header>
+<nav>
+<button class="active" data-view="calc">Calculadora</button>
+<button data-view="printers">Impressoras</button>
+<button data-view="filaments">Filamentos</button>
+<button data-view="products">Produtos</button>
+<button data-view="discounts">Descontos</button>
+<button data-view="history">Cálculos salvos</button>
+<button data-view="sales">Vendas do dia</button>
+</nav>
+<section class="panel" style="margin-bottom:18px;padding:14px 18px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <div><strong>Planilha Excel</strong><div class="hint" id="excelStatus">Selecione seu arquivo .xlsx uma vez. Ao salvar produtos, filamentos, impressoras, cálculos ou vendas, a planilha será atualizada automaticamente enquanto a permissão estiver ativa.</div></div>
+  <div class="actions" style="margin:0"><button class="btn primary" id="connectExcel">Selecionar Excel existente</button><button class="btn" id="createExcel">Criar nova planilha</button><button class="btn" id="exportExcel">Baixar cópia Excel</button></div>
+ </div>
+ <p class="hint" style="margin:10px 2px 0">A sincronização direta exige Chrome ou Edge atualizado. O navegador pedirá acesso ao arquivo escolhido; mantenha o arquivo fechado no Excel durante as gravações automáticas. Se abrir o site em outro navegador ou computador, conecte o arquivo novamente.</p>
+</section>
+
+<section class="view active" id="calc">
+<div class="cols">
+<div class="panel">
+ <div class="section"><h2>1 · Escolha seus cadastros</h2><div class="grid">
+  <div class="field"><label for="printerSelect">Impressora</label><select id="printerSelect"></select></div>
+  <div class="field"><label for="filamentSelect">Filamento</label><select id="filamentSelect"></select></div>
+  <div class="field"><label for="productSelect">Produto salvo (opcional)</label><select id="productSelect"></select></div>
+ </div><p class="hint">Você pode cadastrar impressoras, rolos de filamento e produtos nas abas acima.</p></div>
+ <div class="section"><h2>2 · Dados desta impressão</h2><div class="grid">
+  <div class="field"><label for="grams">Filamento usado (gramas)</label><input id="grams" type="number" min="0" step="1" value="50"></div>
+  <div class="field"><label for="hours">Tempo de impressão (horas)</label><input id="hours" type="number" min="0" step=".1" value="3"></div>
+  <div class="field"><label for="watts">Potência média (W)</label><input id="watts" type="number" min="0" step="1" value="150"></div>
+  <div class="field"><label for="energyMode">Como informar a energia?</label><select id="energyMode"><option value="tariff">Já sei o preço do kWh</option><option value="bill">Calcular pela conta de luz</option></select></div>
+  <div class="field" id="tariffWrap"><label for="kwh">Preço do kWh (R$)</label><input id="kwh" type="number" min="0" step=".0001" value="1.00"></div>
+  <div class="field hidden" id="billWrap"><label for="billValue">Valor total da conta (R$)</label><input id="billValue" type="number" min="0" step=".01" value="0"></div>
+  <div class="field hidden" id="billKwhWrap"><label for="billKwh">Consumo da conta (kWh)</label><input id="billKwh" type="number" min="0" step=".1" value="0"></div>
+ </div><p class="hint">Informe o preço do kWh que aparece na conta de luz ou escolha “Calcular pela conta de luz” e preencha o valor total e o consumo mensal. O sistema calcula o custo de energia da impressão.</p></div>
+ <div class="section"><h2>3 · Outros custos por peça</h2><div class="grid">
+  <div class="field"><label for="labor">Mão de obra (R$)</label><input id="labor" type="number" min="0" step=".01" value="0"></div>
+  <div class="field"><label for="finish">Acabamento (R$)</label><input id="finish" type="number" min="0" step=".01" value="0"></div>
+  <div class="field"><label for="pack">Embalagem (R$)</label><input id="pack" type="number" min="0" step=".01" value="0"></div>
+  <div class="field"><label for="other">Outros custos (R$)</label><input id="other" type="number" min="0" step=".01" value="0"></div>
+ </div></div>
+ <div class="section"><h2>4 · Canal de venda</h2><div class="field"><label for="channel">Onde vai vender?</label><select id="channel"><option value="direct">Venda direta (sem marketplace)</option><option value="market">Marketplace</option></select></div>
+ <div class="field hidden" id="feeWrap" style="margin-top:12px"><label for="fee">Taxas e comissões (%)</label><input id="fee" type="number" min="0" max="99" step=".1" value="16"></div></div>
+ <div class="section"><div class="rangehead"><h2>5 · Margem de lucro desejada</h2><strong><span id="marginValue">40</span>%</strong></div><input id="margin" type="range" min="0" max="80" value="40"></div>
+ <div class="actions"><button class="btn primary" id="saveCalc">Salvar este cálculo</button><button class="btn" id="resetCalc">Limpar campos</button><button class="btn" id="print">Imprimir</button></div>
+</div>
+<aside class="panel highlight">
+ <h2>Resultado por peça</h2>
+ <div class="resultline"><span>Filamento</span><strong id="materialOut">R$ 0,00</strong></div>
+ <div class="resultline"><span>Energia</span><strong id="energyOut">R$ 0,00</strong></div>
+ <div class="resultline"><span>Uso/depreciação da impressora</span><strong id="machineOut">R$ 0,00</strong></div>
+ <div class="resultline"><span>Outros custos</span><strong id="othersOut">R$ 0,00</strong></div>
+ <div class="rule"></div><div style="font-size:12px;color:#b8bbc2">CUSTO TOTAL</div><div class="price" id="costOut">R$ 0,00</div>
+ <div style="font-size:12px;color:#b8bbc2;margin-top:18px">PREÇO SUGERIDO</div><div class="price green" id="priceOut">R$ 0,00</div>
+ <div class="stat" style="margin-top:15px"><span>Lucro estimado por peça</span><strong class="green" id="profitOut">R$ 0,00</strong></div>
+ <div class="resultline" style="margin-top:13px"><span>Taxas estimadas</span><strong id="feeOut">R$ 0,00</strong></div>
+ <div id="calcError" class="notice hidden"></div>
+ <p class="foot" style="color:#a6a9b1">Estimativa por unidade. A energia usa a potência média informada. A parcela mensal da impressora é uma meta de recuperação do investimento, não uma cobrança automática.</p>
+</aside>
+</div>
+</section>
+
+<section class="view" id="printers">
+<div class="cols">
+<div class="panel">
+<h2>Adicionar impressora</h2><div class="grid">
+ <div class="field"><label for="pName">Nome/modelo</label><input id="pName" placeholder="Ex.: Bambu Lab A1"></div>
+ <div class="field"><label for="pPrice">Preço de compra (R$)</label><input id="pPrice" type="number" min="0" step=".01" placeholder="Ex.: 2500"></div>
+ <div class="field"><label for="pPaid">Quanto já pagou (R$)</label><input id="pPaid" type="number" min="0" step=".01" value="0"></div>
+ <div class="field"><label for="pMonths">Em quantos meses quer pagar?</label><input id="pMonths" type="number" min="1" step="1" value="12"></div>
+ <div class="field"><label for="pHours">Horas produtivas por mês</label><input id="pHours" type="number" min="1" step="1" value="100"></div>
+ <div class="field"><label for="pMaintenance">Reserva mensal para manutenção (R$)</label><input id="pMaintenance" type="number" min="0" step=".01" value="0"></div>
+</div><div class="notice">A calculadora divide o valor que falta pagar pelo número de meses. Também mostra quanto reservar por mês para manutenção e calcula um custo por hora para usar nas peças.</div>
+<div class="actions"><button class="btn primary" id="addPrinter">Salvar impressora</button></div>
+</div>
+<div class="panel"><h2>Quanto reservar por mês?</h2><div class="three">
+ <div class="stat"><span>Saldo a pagar</span><strong id="pBalance">R$ 0,00</strong></div>
+ <div class="stat"><span>Parcela mensal</span><strong id="pMonthly">R$ 0,00</strong></div>
+ <div class="stat"><span>Reserva + manutenção</span><strong id="pMonthlyTotal">R$ 0,00</strong></div>
+</div><div class="rule"></div><div class="resultline"><span>Custo da impressora por hora produtiva</span><strong id="pHourly">R$ 0,00/h</strong></div><p class="hint">A simulação acima usa os campos do formulário. Cadastre para guardar os dados neste navegador.</p></div>
+</div>
+<div class="panel" style="margin-top:18px"><h2>Minhas impressoras</h2><div id="printerList" class="list"></div></div>
+</section>
+
+<section class="view" id="filaments">
+<div class="cols">
+<div class="panel"><h2>Adicionar filamento</h2><div class="grid">
+ <div class="field"><label for="fName">Nome / tipo / cor</label><input id="fName" placeholder="Ex.: PLA branco"></div>
+ <div class="field"><label for="fBrand">Marca (opcional)</label><input id="fBrand" placeholder="Ex.: marca do filamento"></div>
+ <div class="field"><label for="fWeight">Peso líquido do rolo (g)</label><input id="fWeight" type="number" min="1" step="1" value="1000"></div>
+ <div class="field"><label for="fPrice">Preço pago no rolo (R$)</label><input id="fPrice" type="number" min="0" step=".01" placeholder="Ex.: 99,90"></div>
+</div><div class="actions"><button class="btn primary" id="addFilament">Salvar filamento</button><button class="btn hidden" id="cancelFilament" type="button">Cancelar edição</button></div></div>
+<div class="panel"><h2>Resumo do filamento</h2><div class="stat"><span>Custo por grama do cadastro atual</span><strong id="fGramCost">R$ 0,00/g</strong></div><p class="hint">O custo de material na calculadora é calculado automaticamente usando o filamento selecionado.</p></div>
+</div><div class="panel" style="margin-top:18px"><h2>Meus filamentos</h2><div id="filamentList" class="list"></div></div>
+</section>
+
+<section class="view" id="products">
+<div class="cols">
+<div class="panel"><h2>Adicionar produto</h2><div class="grid">
+ <div class="field"><label for="prodName">Nome do produto</label><input id="prodName" placeholder="Ex.: Suporte de fone"></div>
+ <div class="field"><label for="prodGrams">Filamento usado (g)</label><input id="prodGrams" type="number" min="0" step="1" value="50"></div>
+ <div class="field"><label for="prodHours">Tempo de impressão (h)</label><input id="prodHours" type="number" min="0" step=".1" value="3"></div>
+ <div class="field"><label for="prodLabor">Mão de obra (R$)</label><input id="prodLabor" type="number" min="0" step=".01" value="0"></div>
+ <div class="field"><label for="prodFinish">Acabamento (R$)</label><input id="prodFinish" type="number" min="0" step=".01" value="0"></div>
+ <div class="field"><label for="prodPack">Embalagem (R$)</label><input id="prodPack" type="number" min="0" step=".01" value="0"></div>
+</div><div class="actions"><button class="btn primary" id="addProduct">Salvar produto</button><button class="btn hidden" id="cancelProduct" type="button">Cancelar edição</button></div><p class="hint">O produto salvo guarda seus dados de produção para preencher a calculadora rapidamente.</p></div>
+<div class="panel"><h2>Como usar</h2><p class="hint">Cadastre primeiro sua impressora e seus filamentos. Depois salve os produtos que você costuma fabricar. Na calculadora, selecione o produto e os dados serão preenchidos para você ajustar se precisar.</p></div>
+</div>
+<div class="panel" style="margin-top:18px"><h2>Combinar dois produtos</h2><p class="hint">Selecione dois produtos cadastrados e informe as quantidades. O sistema soma material, tempo e custos diretos e cria um novo produto com o conjunto.</p>
+<div class="grid">
+ <div class="field"><label for="comboName">Nome do conjunto</label><input id="comboName" placeholder="Ex.: Kit suporte + organizador"></div>
+ <div class="field"><label for="comboProduct1">Primeiro produto</label><select id="comboProduct1"></select></div>
+ <div class="field"><label for="comboQty1">Quantidade do primeiro</label><input id="comboQty1" type="number" min="1" step="1" value="1"></div>
+ <div class="field"><label for="comboProduct2">Segundo produto</label><select id="comboProduct2"></select></div>
+ <div class="field"><label for="comboQty2">Quantidade do segundo</label><input id="comboQty2" type="number" min="1" step="1" value="1"></div>
+</div><div class="stat" style="margin-top:12px"><span>Custo direto combinado (sem energia e máquina)</span><strong id="comboSummary">Cadastre e selecione dois produtos.</strong></div>
+<div class="actions"><button class="btn primary" id="saveCombo">Criar produto combinado</button></div></div>
+<div class="panel" style="margin-top:18px"><h2>Meus produtos</h2><div id="productList" class="list"></div></div>
+</section>
+
+<section class="view" id="discounts"><div class="cols">
+ <div class="panel"><h2>Cadastrar desconto</h2><div class="grid">
+  <div class="field"><label for="discountName">Nome do desconto</label><input id="discountName" placeholder="Ex.: Promoção de lançamento"></div>
+  <div class="field"><label for="discountType">Tipo</label><select id="discountType"><option value="percent">Porcentagem (%)</option><option value="fixed">Valor fixo (R$)</option></select></div>
+  <div class="field"><label for="discountValue">Valor do desconto</label><input id="discountValue" type="number" min="0" step=".01" value="10"></div>
+ </div><div class="actions"><button class="btn primary" id="saveDiscount">Salvar desconto</button></div>
+ <p class="hint">Os descontos cadastrados poderão ser selecionados ao registrar uma venda. O lucro será calculado sobre o preço já descontado.</p></div>
+ <div class="panel"><h2>Descontos cadastrados</h2><div id="discountList" class="list"></div></div>
+</div></section>
+
+<section class="view" id="history">
+<div class="panel"><h2>Histórico de cálculos salvos</h2><p class="hint">Os cálculos ficam guardados neste navegador. Você pode excluir cada registro quando quiser.</p><div id="historyList" class="list"></div></div>
+</section>
+
+<section class="view" id="sales">
+ <div class="cols">
+  <div class="panel">
+   <h2>Registrar uma venda</h2>
+   <div class="grid">
+    <div class="field"><label for="saleCalc">Produto / cálculo salvo</label><select id="saleCalc"><option value="">Selecione um cálculo salvo</option></select></div>
+    <div class="field"><label for="saleDate">Data da venda</label><input id="saleDate" type="date"></div>
+    <div class="field"><label for="saleQty">Quantidade vendida</label><input id="saleQty" type="number" min="1" step="1" value="1"></div>
+    <div class="field"><label for="salePrice">Preço antes do desconto por unidade (R$)</label><input id="salePrice" type="number" min="0" step=".01" placeholder="Ex.: 45,00"></div>
+    <div class="field"><label for="saleDiscount">Desconto aplicado</label><select id="saleDiscount"><option value="">Sem desconto</option></select></div>
+   </div>
+   <div class="notice">Selecione um cálculo salvo para trazer o custo estimado da peça. Informe o preço que o cliente realmente pagou e a quantidade vendida.</div>
+   <div class="stat" style="margin-top:13px"><span>Lucro estimado desta venda</span><strong id="salePreview">R$ 0,00</strong><small id="saleCostPreview" class="hint">Custo unitário: R$ 0,00</small></div>
+   <div class="actions"><button class="btn primary" id="addSale">Registrar venda</button></div>
+  </div>
+  <div class="panel">
+   <h2>Fechamento do dia</h2>
+   <div class="field"><label for="reportDate">Escolha o dia</label><input id="reportDate" type="date"></div>
+   <div class="three" style="margin-top:14px">
+    <div class="stat"><span>Vendas</span><strong id="dayRevenue">R$ 0,00</strong></div>
+    <div class="stat"><span>Custos + taxas</span><strong id="dayCosts">R$ 0,00</strong></div>
+    <div class="stat"><span>Lucro do dia</span><strong id="dayProfit" class="green">R$ 0,00</strong></div>
+   </div>
+   <p class="hint">O lucro considera o custo unitário salvo no cálculo e a taxa de venda configurada nele, quando aplicável.</p>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h2>Fechamento do mês</h2>
+  <p class="hint">O mês acompanha o mês da data escolhida acima.</p>
+  <div class="three" style="margin-top:14px">
+   <div class="stat"><span>Faturamento do mês</span><strong id="monthRevenue">R$ 0,00</strong></div>
+   <div class="stat"><span>Custos + taxas do mês</span><strong id="monthCosts">R$ 0,00</strong></div>
+   <div class="stat"><span>Lucro do mês</span><strong id="monthProfit" class="green">R$ 0,00</strong></div>
+  </div>
+  <p class="hint" id="monthUnits">0 unidades vendidas no mês.</p>
+ </div>
+ <div class="panel" style="margin-top:18px"><h2>Vendas registradas</h2><div id="salesList" class="list"></div></div>
+</section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), val=id=>Math.max(0,Number($(id).value)||0);
+const br=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const read=(key)=>{try{return JSON.parse(localStorage.getItem('custos3d_'+key)||'[]')}catch{return []}};
+const write=(key,data)=>{localStorage.setItem('custos3d_'+key,JSON.stringify(data));if(typeof syncExcel==='function')syncExcel();};
+let printers=read('printers'),filaments=read('filaments'),products=read('products'),history=read('history');
+let currentChannel='direct';
+let editingFilamentId=null,editingProductId=null;
+let sales=read('sales');
+let discounts=read('discounts');
+let excelHandle=null;
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
+$('saleDate').value=todayISO();$('reportDate').value=todayISO();
+$('reportDate').addEventListener('change',renderSales);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function printerPlan(p){const balance=Math.max(0,p.price-p.paid),monthly=p.months>0?balance/p.months:0,total=monthly+p.maintenance,hourly=p.hours>0?total/p.hours:0;return{balance,monthly,total,hourly};}
+function renderSelects(){
+ const ps=$('printerSelect'),fs=$('filamentSelect'),pr=$('productSelect');
+ ps.innerHTML='<option value="">Selecione uma impressora</option>'+printers.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ fs.innerHTML='<option value="">Selecione um filamento</option>'+filaments.map(f=>`<option value="${f.id}">${esc(f.name)} · ${br(f.price)}</option>`).join('');
+ pr.innerHTML='<option value="">Nenhum produto salvo</option>'+products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ $('saleCalc').innerHTML='<option value="">Selecione um cálculo salvo</option>'+history.slice().reverse().map(h=>`<option value="${h.id}">${esc(h.name)} · ${esc(h.date||'')}</option>`).join('');
+ $('comboProduct1').innerHTML='<option value="">Selecione</option>'+products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ $('comboProduct2').innerHTML='<option value="">Selecione</option>'+products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ $('saleDiscount').innerHTML='<option value="">Sem desconto</option>'+discounts.map(d=>`<option value="${d.id}">${esc(d.name)} · ${d.type==='percent'?d.value+'%':br(d.value)}</option>`).join('');
+}
+function renderLists(){
+ $('printerList').innerHTML=printers.length?printers.map(p=>{const x=printerPlan(p);return `<div class="item"><div><strong>${esc(p.name)}</strong><small>Saldo ${br(x.balance)} · ${br(x.monthly)}/mês · ${br(x.hourly)}/hora</small></div><button class="btn small danger" data-delete="printer" data-id="${p.id}">Excluir</button></div>`}).join(''):'<div class="empty">Nenhuma impressora cadastrada ainda.</div>';
+ $('filamentList').innerHTML=filaments.length?filaments.map(f=>`<div class="item"><div><strong>${esc(f.name)}</strong><small>${f.brand?esc(f.brand)+' · ':''}${f.weight} g · ${br(f.price)} · ${br(f.price/f.weight)}/g</small></div><div class="actions" style="margin:0"><button class="btn small" data-edit="filament" data-id="${f.id}">Editar</button><button class="btn small danger" data-delete="filament" data-id="${f.id}">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhum filamento cadastrado ainda.</div>';
+ $('productList').innerHTML=products.length?products.map(p=>`<div class="item"><div><strong>${esc(p.name)}</strong><small>${p.grams} g · ${p.hours} h de impressão</small></div><div class="actions" style="margin:0"><button class="btn small" data-edit="product" data-id="${p.id}">Editar</button><button class="btn small danger" data-delete="product" data-id="${p.id}">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhum produto cadastrado ainda.</div>';
+ $('discountList').innerHTML=discounts.length?discounts.map(d=>`<div class="item"><div><strong>${esc(d.name)}</strong><small>${d.type==='percent'?d.value+'%':br(d.value)+' de desconto'}</small></div><button class="btn small danger" data-discount-delete="${d.id}">Excluir</button></div>`).join(''):'<div class="empty">Nenhum desconto cadastrado.</div>';
+ $('historyList').innerHTML=history.length?history.slice().reverse().map(h=>`<div class="item"><div><strong>${esc(h.name)}</strong><small>${esc(h.date)} · Custo ${br(h.cost)} · Venda sugerida ${br(h.price)} · Lucro ${br(h.profit)}</small></div><div class="actions" style="margin:0"><button class="btn small" data-edit="history" data-id="${h.id}">Editar</button><button class="btn small danger" data-delete="history" data-id="${h.id}">Excluir</button></div></div>`).join(''):'<div class="empty">Você ainda não salvou nenhum cálculo.</div>';
+ document.querySelectorAll('[data-discount-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Excluir este desconto?')){discounts=discounts.filter(d=>String(d.id)!==b.dataset.discountDelete);write('discounts',discounts);refresh();}}));
+ document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>removeItem(b.dataset.delete,b.dataset.id)));
+ document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editItem(b.dataset.edit,b.dataset.id)));
+}
+function renderSales(){
+ const chosen=$('reportDate').value||todayISO(),day=sales.filter(x=>x.date===chosen);
+ const revenue=day.reduce((a,x)=>a+x.revenue,0),costs=day.reduce((a,x)=>a+x.costTotal+x.feeTotal,0),profit=day.reduce((a,x)=>a+x.profit,0);
+ $('dayRevenue').textContent=br(revenue);$('dayCosts').textContent=br(costs);$('dayProfit').textContent=br(profit);
+ const monthKey=chosen.slice(0,7),month=sales.filter(x=>(x.date||'').slice(0,7)===monthKey);
+ const monthRevenue=month.reduce((a,x)=>a+(Number(x.revenue)||0),0);
+ const monthCosts=month.reduce((a,x)=>a+(Number(x.costTotal)||0)+(Number(x.feeTotal)||0),0);
+ const monthProfit=month.reduce((a,x)=>a+(Number(x.profit)||0),0);
+ const monthUnits=month.reduce((a,x)=>a+(Number(x.qty)||0),0);
+ $('monthRevenue').textContent=br(monthRevenue);$('monthCosts').textContent=br(monthCosts);
+ $('monthProfit').textContent=br(monthProfit);$('monthUnits').textContent=monthUnits+' unidades vendidas em '+monthKey+'.';
+ $('salesList').innerHTML=sales.length?sales.slice().reverse().map(x=>`<div class="item"><div><strong>${esc(x.name)} · ${x.qty} un.</strong><small>${x.date} · Venda ${br(x.revenue)} · Lucro ${br(x.profit)}</small></div><button class="btn small danger" data-sale-delete="${x.id}">Excluir</button></div>`).join(''):'<div class="empty">Nenhuma venda registrada ainda.</div>';
+ document.querySelectorAll('[data-sale-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Excluir esta venda?')){sales=sales.filter(x=>String(x.id)!==b.dataset.saleDelete);write('sales',sales);renderSales();}}));
+}
+function refresh(){renderSelects();renderLists();updatePrinterPreview();updateFilamentPreview();calculate();renderSales();}
+function removeItem(type,id){if(!confirm('Deseja excluir este cadastro?'))return;const key=type==='history'?'history':type+'s';let arr=type==='history'?history:type==='printer'?printers:type==='filament'?filaments:products;arr=arr.filter(x=>String(x.id)!==String(id));if(type==='history')history=arr;else if(type==='printer')printers=arr;else if(type==='filament')filaments=arr;else products=arr;write(key,arr);refresh();}
+function updatePrinterPreview(){const balance=Math.max(0,val('pPrice')-val('pPaid')),months=Math.max(1,val('pMonths')),monthly=balance/months,maint=val('pMaintenance'),hours=val('pHours'),total=monthly+maint;$('pBalance').textContent=br(balance);$('pMonthly').textContent=br(monthly);$('pMonthlyTotal').textContent=br(total);$('pHourly').textContent=br(hours?total/hours:0)+'/h';}
+['pPrice','pPaid','pMonths','pHours','pMaintenance'].forEach(id=>$(id).addEventListener('input',updatePrinterPreview));
+$('addPrinter').addEventListener('click',()=>{const name=$('pName').value.trim(),price=val('pPrice'),months=Math.max(1,val('pMonths')),hours=val('pHours');if(!name||!price||val('pPaid')>price||!hours){alert('Informe o modelo, o preço, as horas mensais e confira o valor já pago.');return;}printers.push({id:Date.now(),name,price,paid:val('pPaid'),months,hours,maintenance:val('pMaintenance')});write('printers',printers);['pName','pPrice','pPaid','pMaintenance'].forEach(id=>$(id).value='');$('pMonths').value=12;$('pHours').value=100;refresh();alert('Impressora cadastrada!');});
+function updateFilamentPreview(){const w=val('fWeight'),p=val('fPrice');$('fGramCost').textContent=br(w?p/w:0)+'/g';}
+['fWeight','fPrice'].forEach(id=>$(id).addEventListener('input',updateFilamentPreview));
+$('addFilament').addEventListener('click',()=>{const name=$('fName').value.trim(),weight=val('fWeight'),price=val('fPrice');if(!name||!weight||!price){alert('Informe nome, peso e preço do filamento.');return;}const data={name,brand:$('fBrand').value.trim(),weight,price};if(editingFilamentId!==null){const i=filaments.findIndex(x=>String(x.id)===String(editingFilamentId));if(i>=0)filaments[i]={...filaments[i],...data};}else filaments.push({id:Date.now(),...data});const wasEditing=editingFilamentId!==null;write('filaments',filaments);resetFilamentForm();refresh();alert(wasEditing?'Filamento atualizado!':'Filamento cadastrado!');});
+function resetFilamentForm(){editingFilamentId=null;['fName','fBrand','fPrice'].forEach(id=>$(id).value='');$('fWeight').value=1000;$('addFilament').textContent='Salvar filamento';$('cancelFilament').classList.add('hidden');}
+$('cancelFilament').addEventListener('click',resetFilamentForm);
+$('addProduct').addEventListener('click',()=>{const name=$('prodName').value.trim();if(!name){alert('Informe o nome do produto.');return;}const data={name,grams:val('prodGrams'),hours:val('prodHours'),labor:val('prodLabor'),finish:val('prodFinish'),pack:val('prodPack')};if(editingProductId!==null){const i=products.findIndex(x=>String(x.id)===String(editingProductId));if(i>=0)products[i]={...products[i],...data};}else products.push({id:Date.now(),...data});const wasEditing=editingProductId!==null;write('products',products);resetProductForm();refresh();alert(wasEditing?'Produto atualizado!':'Produto cadastrado!');});
+function resetProductForm(){editingProductId=null;$('prodName').value='';['prodGrams','prodHours','prodLabor','prodFinish','prodPack'].forEach(id=>$(id).value=0);$('addProduct').textContent='Salvar produto';$('cancelProduct').classList.add('hidden');}
+$('cancelProduct').addEventListener('click',resetProductForm);
+$('productSelect').addEventListener('change',()=>{const p=products.find(x=>String(x.id)===$('productSelect').value);if(!p)return; $('grams').value=p.grams;$('hours').value=p.hours;$('labor').value=p.labor;$('finish').value=p.finish;$('pack').value=p.pack;calculate();});
+$('printerSelect').addEventListener('change',calculate);$('filamentSelect').addEventListener('change',calculate);
+function calculate(){
+ const f=filaments.find(x=>String(x.id)===$('filamentSelect').value),p=printers.find(x=>String(x.id)===$('printerSelect').value);
+ const grams=val('grams'),hours=val('hours'),material=f&&f.weight?grams*f.price/f.weight:0;
+ const energy=hours*val('watts')/1000*val('kwh'),plan=p?printerPlan(p):null,machine=plan?hours*plan.hourly:0;
+ const others=val('labor')+val('finish')+val('pack')+val('other'),cost=material+energy+machine+others;
+ const fee=$('channel').value==='market'?val('fee'):0,margin=val('margin'),divisor=1-(fee+margin)/100;
+ $('marginValue').textContent=margin;$('materialOut').textContent=br(material);$('energyOut').textContent=br(energy);$('machineOut').textContent=br(machine);$('othersOut').textContent=br(others);$('costOut').textContent=br(cost);
+ if(divisor<=0){$('priceOut').textContent='—';$('profitOut').textContent='—';$('feeOut').textContent='—';$('calcError').textContent='A soma da margem e das taxas precisa ser menor que 100%.';$('calcError').classList.remove('hidden');return null;}
+ const price=cost/divisor,feeValue=price*fee/100,profit=price-feeValue-cost;
+ $('priceOut').textContent=br(price);$('profitOut').textContent=br(profit);$('feeOut').textContent=br(feeValue);$('calcError').classList.add('hidden');
+ return{cost,price,profit,material,energy,machine,others,feeValue};
+}
+['grams','hours','watts','kwh','billValue','billKwh','energyMode','labor','finish','pack','other','fee','margin','channel'].forEach(id=>$(id).addEventListener('input',calculate));
+$('energyMode').addEventListener('change',()=>{const bill=$('energyMode').value==='bill';$('tariffWrap').classList.toggle('hidden',bill);$('billWrap').classList.toggle('hidden',!bill);$('billKwhWrap').classList.toggle('hidden',!bill);calculate();});
+$('channel').addEventListener('change',()=>{$('feeWrap').classList.toggle('hidden',$('channel').value!=='market');calculate();});
+$('saveCalc').addEventListener('click',()=>{const r=calculate();if(!r)return;const p=products.find(x=>String(x.id)===$('productSelect').value);const snapshot={printerSelect:$('printerSelect').value,filamentSelect:$('filamentSelect').value,productSelect:$('productSelect').value,grams:$('grams').value,hours:$('hours').value,watts:$('watts').value,kwh:$('kwh').value,billValue:$('billValue').value,billKwh:$('billKwh').value,energyMode:$('energyMode').value,labor:$('labor').value,finish:$('finish').value,pack:$('pack').value,other:$('other').value,fee:$('fee').value,margin:$('margin').value,channel:$('channel').value};history.push({id:Date.now(),name:p?p.name:'Peça sem nome',date:new Date().toLocaleString('pt-BR'),snapshot,...r});write('history',history);renderLists();alert('Cálculo salvo no histórico!');});
+$('resetCalc').addEventListener('click',()=>{['grams','hours','watts','labor','finish','pack','other'].forEach(id=>$(id).value=0);$('kwh').value=1;$('billValue').value=0;$('billKwh').value=0;$('energyMode').value='tariff';$('tariffWrap').classList.remove('hidden');$('billWrap').classList.add('hidden');$('billKwhWrap').classList.add('hidden');$('printerSelect').value='';$('filamentSelect').value='';$('productSelect').value='';$('channel').value='direct';$('fee').value=16;$('margin').value=40;$('feeWrap').classList.add('hidden');calculate();});
+$('print').addEventListener('click',()=>window.print());
+function editItem(type,id){
+ if(type==='filament'){const f=filaments.find(x=>String(x.id)===String(id));if(!f)return;editingFilamentId=f.id;$('fName').value=f.name;$('fBrand').value=f.brand||'';$('fWeight').value=f.weight;$('fPrice').value=f.price;$('addFilament').textContent='Atualizar filamento';$('cancelFilament').classList.remove('hidden');updateFilamentPreview();showView('filaments');$('fName').focus();return;}
+ if(type==='product'){const p=products.find(x=>String(x.id)===String(id));if(!p)return;editingProductId=p.id;$('prodName').value=p.name;$('prodGrams').value=p.grams;$('prodHours').value=p.hours;$('prodLabor').value=p.labor;$('prodFinish').value=p.finish;$('prodPack').value=p.pack;$('addProduct').textContent='Atualizar produto';$('cancelProduct').classList.remove('hidden');showView('products');$('prodName').focus();return;}
+ if(type==='history'){const h=history.find(x=>String(x.id)===String(id));if(!h)return;if(!h.snapshot){const name=prompt('Este cálculo foi salvo numa versão anterior. Você pode editar o nome para identificá-lo:',h.name);if(name!==null&&name.trim()){h.name=name.trim();write('history',history);renderLists();}return;}const snap=h.snapshot;Object.entries(snap).forEach(([key,value])=>{if($(key))$(key).value=value;});$('tariffWrap').classList.toggle('hidden',snap.energyMode==='bill');$('billWrap').classList.toggle('hidden',snap.energyMode!=='bill');$('billKwhWrap').classList.toggle('hidden',snap.energyMode!=='bill');$('feeWrap').classList.toggle('hidden',snap.channel!=='market');calculate();showView('calc');alert('Cálculo carregado na calculadora. Ajuste os campos e clique em “Salvar cálculo” para criar uma nova versão no histórico.');}
+}
+function saleNumbers(){
+ const h=history.find(x=>String(x.id)===$('saleCalc').value),qty=Math.max(1,Number($('saleQty').value)||1),basePrice=Math.max(0,Number($('salePrice').value)||0);
+ const discount=discounts.find(d=>String(d.id)===$('saleDiscount').value),discountValue=discount?(discount.type==='percent'?basePrice*Number(discount.value)/100:Math.min(basePrice,Number(discount.value))):0;
+ const price=Math.max(0,basePrice-discountValue),cost=h?Number(h.cost)||0:0,feePct=h&&h.snapshot&&h.snapshot.channel==='market'?(Number(h.snapshot.fee)||0):0;
+ const fee=price*feePct/100,profit=(price-cost-fee)*qty;
+ $('salePreview').textContent=br(profit);$('saleCostPreview').textContent='Preço final: '+br(price)+' (desconto '+br(discountValue)+') · Custo: '+br(cost)+' · Taxa: '+br(fee)+' por unidade';
+ return{h,qty,price,basePrice,discount,discountValue,cost,feePct,fee,profit};
+}
+['saleCalc','saleQty','salePrice','saleDiscount'].forEach(id=>$(id).addEventListener('input',saleNumbers));
+$('saleCalc').addEventListener('change',saleNumbers);
+$('addSale').addEventListener('click',()=>{
+ const n=saleNumbers();if(!n.h){alert('Selecione um cálculo salvo para calcular o custo.');return;}
+ if(!n.price||!$('saleDate').value){alert('Informe a data e o preço real de venda.');return;}
+ const sale={id:Date.now(),date:$('saleDate').value,name:n.h.name,qty:n.qty,unitPrice:n.price,basePrice:n.basePrice,discountName:n.discount?n.discount.name:'',discountValue:n.discountValue,unitCost:n.cost,feePct:n.feePct,revenue:n.price*n.qty,costTotal:n.cost*n.qty,feeTotal:n.fee*n.qty,profit:n.profit};
+ sales.push(sale);write('sales',sales);renderSales();alert('Venda registrada!');$('saleQty').value=1;$('salePrice').value='';saleNumbers();
+});
+// Combina dois cadastros somando os insumos e os custos informados.
+function comboProducts(){return [products.find(p=>String(p.id)===$('comboProduct1').value),products.find(p=>String(p.id)===$('comboProduct2').value)];}
+function updateComboPreview(){const [a,b]=comboProducts(),qa=Math.max(1,Number($('comboQty1').value)||1),qb=Math.max(1,Number($('comboQty2').value)||1);if(!a||!b){$('comboSummary').textContent='Cadastre e selecione dois produtos.';return;}const grams=a.grams*qa+b.grams*qb,hours=a.hours*qa+b.hours*qb,labor=a.labor*qa+b.labor*qb,finish=a.finish*qa+b.finish*qb,pack=a.pack*qa+b.pack*qb;$('comboSummary').textContent=`${grams} g · ${hours} h · mão de obra ${br(labor)} · acabamento ${br(finish)} · embalagem ${br(pack)}`;return{grams,hours,labor,finish,pack};}
+['comboProduct1','comboProduct2','comboQty1','comboQty2'].forEach(id=>$(id).addEventListener('input',updateComboPreview));
+$('saveCombo').addEventListener('click',()=>{const [a,b]=comboProducts(),tot=updateComboPreview(),name=$('comboName').value.trim();if(!a||!b||!tot||!name){alert('Informe o nome e selecione dois produtos cadastrados.');return;}products.push({id:Date.now(),name,grams:tot.grams,hours:tot.hours,labor:tot.labor,finish:tot.finish,pack:tot.pack,combo:[{id:a.id,qty:Math.max(1,Number($('comboQty1').value)||1)},{id:b.id,qty:Math.max(1,Number($('comboQty2').value)||1)}]});write('products',products);$('comboName').value='';$('comboProduct1').value='';$('comboProduct2').value='';$('comboQty1').value=1;$('comboQty2').value=1;refresh();alert('Produto combinado criado! Selecione-o na calculadora para calcular energia, máquina e preço final.');});
+$('saveDiscount').addEventListener('click',()=>{const name=$('discountName').value.trim(),value=val('discountValue'),type=$('discountType').value;if(!name||!value||(type==='percent'&&value>100)){alert('Informe um nome e um desconto válido (até 100%).');return;}discounts.push({id:Date.now(),name,type,value});write('discounts',discounts);$('discountName').value='';$('discountValue').value=10;refresh();alert('Desconto cadastrado! Ele já pode ser selecionado ao registrar uma venda.');});
+
+function workbookSheets(){
+ const dates=[...new Set(sales.map(x=>x.date))].sort();
+ const daily=dates.map(date=>{
+  const rows=sales.filter(x=>x.date===date);
+  return {Data:date,'Unidades vendidas':rows.reduce((a,x)=>a+x.qty,0),
+   'Faturamento (R$)':rows.reduce((a,x)=>a+x.revenue,0),
+   'Custos (R$)':rows.reduce((a,x)=>a+x.costTotal,0),
+   'Taxas (R$)':rows.reduce((a,x)=>a+x.feeTotal,0),
+   'Lucro do dia (R$)':rows.reduce((a,x)=>a+x.profit,0)};
+ });
+ return {
+  Produtos:products.map(x=>{
+   const related=history.filter(h=>h.name===x.name).slice().sort((a,b)=>Number(b.id)-Number(a.id))[0];
+   return {Produto:x.name,'Filamento (g)':x.grams,'Tempo (h)':x.hours,'Mão de obra (R$)':x.labor,'Acabamento (R$)':x.finish,'Embalagem (R$)':x.pack,
+    'Custo calculado (R$)':related?Number(related.cost)||0:'','Valor final da peça (R$)':related?Number(related.price)||0:'',
+    'Lucro estimado por peça (R$)':related?Number(related.profit)||0:''};
+  }),
+  Filamentos:filaments.map(x=>({Filamento:x.name,Marca:x.brand||'','Peso (g)':x.weight,'Preço do rolo (R$)':x.price,'Custo por grama (R$)':x.weight?x.price/x.weight:0})),
+  Impressoras:printers.map(x=>({Impressora:x.name,'Preço (R$)':x.price,'Já pago (R$)':x.paid,'Prazo (meses)':x.months,'Horas/mês':x.hours,'Manutenção mensal (R$)':x.maintenance,'Saldo (R$)':printerPlan(x).balance,'Reserva mensal (R$)':printerPlan(x).total})),
+  Calculos:history.map(x=>({Produto:x.name,Data:x.date,'Custo da peça (R$)':x.cost,'Valor final da peça (R$)':x.price,'Lucro estimado por peça (R$)':x.profit,
+   'Canal de venda':x.snapshot&&x.snapshot.channel==='market'?'Marketplace':'Venda direta'})),
+  Descontos:discounts.map(x=>({Nome:x.name,Tipo:x.type==='percent'?'Porcentagem':'Valor fixo',Valor:x.value})),
+  Vendas:sales.map(x=>({Data:x.date,Produto:x.name,Quantidade:x.qty,'Preço antes do desconto (R$)':x.basePrice??x.unitPrice,'Desconto aplicado':x.discountName||'','Desconto por unidade (R$)':x.discountValue||0,'Valor final unitário da peça (R$)':x.unitPrice,'Custo unitário (R$)':x.unitCost,
+   'Lucro unitário (R$)':(Number(x.profit)||0)/(Number(x.qty)||1),'Receita total (R$)':x.revenue,'Custo total (R$)':x.costTotal,'Taxas (R$)':x.feeTotal,'Lucro total (R$)':x.profit})),
+  'Resumo diário':daily,
+  'Resumo mensal':[...new Set(sales.map(x=>(x.date||'').slice(0,7)))].sort().map(monthKey=>{
+   const rows=sales.filter(x=>(x.date||'').slice(0,7)===monthKey);
+   return {Mês:monthKey,'Unidades vendidas':rows.reduce((a,x)=>a+(Number(x.qty)||0),0),
+    'Faturamento (R$)':rows.reduce((a,x)=>a+(Number(x.revenue)||0),0),
+    'Custos (R$)':rows.reduce((a,x)=>a+(Number(x.costTotal)||0),0),
+    'Taxas (R$)':rows.reduce((a,x)=>a+(Number(x.feeTotal)||0),0),
+    'Lucro do mês (R$)':rows.reduce((a,x)=>a+(Number(x.profit)||0),0)};
+  })
+ };
+}
+function makeWorkbook(){
+ if(!window.XLSX)throw new Error('Biblioteca Excel ainda não carregou. Verifique sua conexão com a internet.');
+ const wb=XLSX.utils.book_new();
+ Object.entries(workbookSheets()).forEach(([name,rows])=>{const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{Aviso:'Sem registros'}]);XLSX.utils.book_append_sheet(wb,ws,name);});
+ return wb;
+}
+// Guarda a referência ao arquivo local no IndexedDB para tentar reutilizá-la
+// quando o site for aberto novamente no mesmo navegador e perfil.
+function openExcelDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('henrique3dmaker_excel',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('handles');
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function storeExcelHandle(handle){
+ try{const db=await openExcelDB();await new Promise((resolve,reject)=>{
+  const tx=db.transaction('handles','readwrite');tx.objectStore('handles').put(handle,'workbook');
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });db.close();}catch(e){console.warn('Não foi possível guardar a referência do Excel.',e);}
+}
+async function restoreExcelHandle(){
+ try{
+  const db=await openExcelDB();
+  const handle=await new Promise((resolve,reject)=>{
+   const req=db.transaction('handles','readonly').objectStore('handles').get('workbook');
+   req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+  });
+  db.close();
+  if(handle){
+   excelHandle=handle;
+   const permission=await handle.queryPermission({mode:'readwrite'});
+   $('excelStatus').textContent=permission==='granted'
+    ?'Arquivo Excel encontrado. Sincronização automática ativada.'
+    :'Arquivo Excel lembrado. Clique em “Selecionar Excel existente” para reautorizar a sincronização.';
+   if(permission==='granted')await syncExcel();
+  }
+ }catch(e){console.warn('Não foi possível restaurar o arquivo Excel.',e);}
+}
+async function syncExcel(){
+ if(!excelHandle||!window.XLSX)return;
+ try{
+  const permission=await excelHandle.queryPermission({mode:'readwrite'});
+  if(permission!=='granted'){
+   $('excelStatus').textContent='A planilha está selecionada, mas precisa de autorização. Clique em “Selecionar Excel existente” e escolha o mesmo arquivo.';
+   return;
+  }
+  const bytes=XLSX.write(makeWorkbook(),{bookType:'xlsx',type:'array'});
+  const writable=await excelHandle.createWritable();
+  await writable.write(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  await writable.close();
+  $('excelStatus').textContent='Excel sincronizado automaticamente · '+new Date().toLocaleTimeString('pt-BR');
+ }catch(e){
+  $('excelStatus').textContent='Falha ao atualizar. Feche a planilha no Excel, se estiver aberta, e reconecte o arquivo.';
+  console.error(e);
+ }
+}
+async function chooseExistingExcel(){
+ if(!window.showOpenFilePicker){alert('A conexão direta com arquivos locais funciona no Google Chrome ou Microsoft Edge atualizados.');return;}
+ if(!window.XLSX){alert('A biblioteca Excel ainda está carregando. Verifique sua conexão com a internet e tente novamente.');return;}
+ try{
+  const [handle]=await window.showOpenFilePicker({multiple:false,types:[{description:'Planilha Excel',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]});
+  excelHandle=handle;
+  let permission=await handle.queryPermission({mode:'readwrite'});
+  if(permission!=='granted')permission=await handle.requestPermission({mode:'readwrite'});
+  if(permission!=='granted'){excelHandle=null;alert('Permissão de edição não concedida.');return;}
+  await storeExcelHandle(handle);
+  await syncExcel();
+ }catch(e){if(e.name!=='AbortError')alert('Não foi possível conectar o arquivo Excel.');}
+}
+async function createNewExcel(){
+ if(!window.showSaveFilePicker){alert('A criação/sincronização direta funciona no Google Chrome ou Microsoft Edge atualizados.');return;}
+ if(!window.XLSX){alert('A biblioteca Excel ainda está carregando. Verifique sua conexão com a internet e tente novamente.');return;}
+ try{
+  const handle=await window.showSaveFilePicker({suggestedName:'henrique3dmaker_controle.xlsx',types:[{description:'Planilha Excel',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]});
+  excelHandle=handle;
+  let permission=await handle.queryPermission({mode:'readwrite'});
+  if(permission!=='granted')permission=await handle.requestPermission({mode:'readwrite'});
+  if(permission!=='granted'){excelHandle=null;alert('Permissão de edição não concedida.');return;}
+  await storeExcelHandle(handle);
+  await syncExcel();
+ }catch(e){if(e.name!=='AbortError')alert('Não foi possível criar o arquivo Excel.');}
+}
+$('connectExcel').addEventListener('click',chooseExistingExcel);
+$('createExcel').addEventListener('click',createNewExcel);
+$('exportExcel').addEventListener('click',()=>{
+ try{XLSX.writeFile(makeWorkbook(),'henrique3dmaker_controle.xlsx');}
+ catch(e){alert(e.message||'Não foi possível gerar a planilha.');}
+});
+refresh();
+restoreExcelHandle();
+</script>
+<style>
+#desktop-update-panel{position:fixed;right:16px;bottom:16px;z-index:99999;background:#202329;border:1px solid #ff7a1a;border-radius:12px;padding:10px 12px;color:#f4f4f5;box-shadow:0 8px 30px #0008;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 32px));font:13px system-ui}
+#desktop-update-panel button{background:#ff7a1a;color:#151515;border:0;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer;white-space:nowrap}
+#desktop-update-message{line-height:1.35}
+</style>
+<div id="desktop-update-panel" hidden><span id="desktop-update-message">Verificando atualizações...</span><button id="desktop-update-check" type="button">Verificar</button></div>
+<script>
+(()=>{if(!window.henriqueApp)return;const panel=document.getElementById('desktop-update-panel');const msg=document.getElementById('desktop-update-message');const btn=document.getElementById('desktop-update-check');panel.hidden=false;const show=s=>{msg.textContent=s.message||'Status de atualização indisponível.';};window.henriqueApp.updateStatus().then(show).catch(()=>{});window.henriqueApp.onUpdateStatus(show);btn.addEventListener('click',async()=>{btn.disabled=true;try{show(await window.henriqueApp.checkUpdates());}catch(e){msg.textContent='Não foi possível verificar atualizações.';}finally{btn.disabled=false;}});})();
+</script>
+
+</body></html>

@@ -1,0 +1,33 @@
+{
+  "name": "henrique3dmaker",
+  "version": "1.0.0",
+  "description": "Gestor local de custos e vendas para impressão 3D",
+  "main": "main.js",
+  "author": "henrique3dmaker",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "build": {
+    "appId": "br.com.henrique3dmaker.desktop",
+    "productName": "henrique3dmaker",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [{ "provider": "github", "owner": "SEU_USUARIO_GITHUB", "repo": "henrique3dmaker" }]
+  }
+}
